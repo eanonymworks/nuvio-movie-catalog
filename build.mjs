@@ -1,5 +1,6 @@
 import { mkdir, writeFile, readFile, rm } from 'node:fs/promises';
 import path from 'node:path';
+import { loadCollectionConfig } from './catalog-config.mjs';
 
 const LANGS = { tr: 'tr-TR', en: 'en-US' };
 const TV_MAP = { 28: 10759, 12: 10759, 14: 10765, 878: 10765, 10752: 10768, 16: 16, 35: 35, 80: 80, 99: 99, 18: 18, 10751: 10751, 9648: 9648, 37: 37 };
@@ -28,7 +29,7 @@ const fail = (m) => { console.error('✗ ' + m); process.exit(1); };
 async function loadConfig() {
   if (process.env.CONFIG_FILE) return JSON.parse(await readFile(process.env.CONFIG_FILE, 'utf8'));
   const url = (process.env.CONFIG_URL || '').trim();
-  if (!url) fail('CONFIG_URL secret tanımlı değil (Settings → Secrets and variables → Actions → Secrets).');
+  if (!url) return loadCollectionConfig();
   const r = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'application/json' } });
   if (!r.ok) fail(`Ayar dosyası alınamadı: HTTP ${r.status}. Sunucu/WAF GitHub IP'lerini engelliyor olabilir.`);
   return await r.json();
@@ -283,7 +284,7 @@ async function preparePosters(pc, jobs, curatedItems, curatedDet, codes, warns) 
   const candBy = {};
   for (const c of active) candBy[c] = new Set();
   if (curatedOn && curatedDet) {
-    for (const i of curatedItems) if (i.imdb) for (const c of active) if (curatedDet[c][i.id]) candBy[c].add(url(c, i.imdb));
+    for (const i of curatedItems) if (i.imdb) for (const c of active) if (curatedDet[c].has(i)) candBy[c].add(url(c, i.imdb));
   }
   for (const j of jobs) {
     if (!active.includes(j.code) || !catOn(j) || !j.items) continue;
@@ -318,6 +319,25 @@ async function preparePosters(pc, jobs, curatedItems, curatedDet, codes, warns) 
 }
 
 async function loadCuratedItems(curated) {
+  if (!CURATED_URL) {
+    const items = new Map();
+    let page = 1;
+    let totalPages;
+    do {
+      const list = await tmdb(`/list/${curated.tmdb_list_id}`, { page, language: LANGS.en });
+      if (!Array.isArray(list.items)) fail('TMDB öneri listesi geçersiz (items yok).');
+      for (const entry of list.items) {
+        const id = String(entry.id ?? '');
+        if (!/^\d+$/.test(id) || entry.adult || (entry.media_type && !['movie', 'tv'].includes(entry.media_type))) continue;
+        const type = entry.media_type === 'tv' ? 'tv' : 'movie';
+        items.set(`${type}:${id}`, { id, type, imdb: cleanImdb(entry.imdb_id) });
+      }
+      totalPages = Number(list.total_pages) || 1;
+      page++;
+    } while (page <= totalPages);
+    return [...items.values()];
+  }
+
   const r = await fetch(CURATED_URL, { headers: { 'User-Agent': UA, Accept: 'application/json' } });
   if (!r.ok) fail(`Öneri listesi alınamadı: HTTP ${r.status}. WAF/güvenlik duvarını kontrol et.`);
   let j;
@@ -340,24 +360,25 @@ async function resolveCurated(items, codes, errors) {
   let types = {};
   try { types = JSON.parse(await readFile(TYPES_FILE, 'utf8')); } catch { }
   const det = {};
-  codes.forEach((c) => { det[c] = {}; });
+  codes.forEach((c) => { det[c] = new Map(); });
   const first = codes[0];
 
-  await pool(items.filter((i) => !types[i.id]).map((i) => async () => {
+  await pool(items.filter((i) => !i.type && !types[i.id]).map((i) => async () => {
     try {
       const [m, t] = await Promise.all(['movie', 'tv'].map((x) => tmdb(`/${x}/${i.id}`, { language: LANGS[first] }, { allow404: true })));
       const pick = m && t ? (i.hint ? 'tv' : 'movie') : m ? 'movie' : t ? 'tv' : null;
       if (!pick) return;
       types[i.id] = pick;
-      det[first][i.id] = { t: pick, r: pick === 'movie' ? m : t };
+      det[first].set(i, { t: pick, r: pick === 'movie' ? m : t });
     } catch (e) { errors.push(`curated ${i.id}: ${e.message}`); }
   }), CONCURRENCY);
 
   for (const code of codes) {
-    await pool(items.filter((i) => types[i.id] && !det[code][i.id]).map((i) => async () => {
+    await pool(items.filter((i) => (i.type || types[i.id]) && !det[code].has(i)).map((i) => async () => {
       try {
-        const r = await tmdb(`/${types[i.id]}/${i.id}`, { language: LANGS[code] }, { allow404: true });
-        if (r) det[code][i.id] = { t: types[i.id], r };
+        const type = i.type || types[i.id];
+        const r = await tmdb(`/${type}/${i.id}`, { language: LANGS[code] }, { allow404: true });
+        if (r) det[code].set(i, { t: type, r });
       } catch (e) { errors.push(`curated ${code}/${i.id}: ${e.message}`); }
     }), CONCURRENCY);
   }
@@ -421,7 +442,7 @@ async function main() {
   }), CONCURRENCY);
 
   const curatedCfg = cfg.curated && cfg.curated.on ? cfg.curated : null;
-  if (curatedCfg && !CURATED_URL) fail('CURATED_URL secret tanımlı değil.');
+  if (curatedCfg && !CURATED_URL && !curatedCfg.tmdb_list_id) fail('CURATED_URL secret tanımlı değil.');
   let curatedDet = null;
   let curatedItems = [];
   if (curatedCfg) {
@@ -461,7 +482,7 @@ async function main() {
     const catalogs = [];
     const extra = [{ name: 'skip', isRequired: false }];
     if (curatedDet) {
-      const valid = curatedItems.filter((i) => curatedDet[code][i.id]).map((i) => ({ ...curatedDet[code][i.id], imdb: i.imdb }));
+      const valid = curatedItems.filter((i) => curatedDet[code].has(i)).map((i) => ({ ...curatedDet[code].get(i), imdb: i.imdb }));
       const name = code === 'en' && String(curatedCfg.title_en || '').trim() ? curatedCfg.title_en : curatedCfg.title || (code === 'en' ? 'Featured Picks' : 'Öne Çıkan Öneriler');
       const groups = mix === 'split'
         ? [{ id: 'nvk-curated-m', type: 'movie', list: valid.filter((d) => d.t === 'movie') },

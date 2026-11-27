@@ -3,6 +3,8 @@ name: Nuvio Catalog Pages
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '27 2 * * *'
   workflow_dispatch:
 
 concurrency:

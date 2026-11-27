@@ -282,6 +282,16 @@ Koleksiyonlar **nuvio.tv** üzerinden içe aktarılabilir.
 
 `https://raw.githubusercontent.com/eanonymworks/nuvio-movie-catalog/refs/heads/main/collections-en.json`
 
+## GitHub Pages yayını
+
+1. GitHub'da **Settings → Pages → Source → GitHub Actions** seçeneğini seç.
+2. **Settings → Secrets and variables → Actions** altında `TMDB_KEY` repository secret'ını oluştur. Değer olarak TMDB API anahtarını veya API Read Access Token'ını kullan.
+3. Workflow dosyasını `main` dalına gönder. İlk yayını **Actions → Nuvio Catalog Pages** ekranından takip et. Yayını elle başlatmak için **Run workflow** seçeneğini kullan.
+
+Derleme, katalog ayarlarını depodaki `collections.json` ve `collections-en.json` dosyalarından türetir. Her keşif klasöründe film ve dizi için popülerlik kaynağını, o kaynak yoksa ilk keşif kaynağını kullanır. Öne çıkan önerileri koleksiyonların işaret ettiği TMDB listesinden alır. Ödüllü filmler ve film serileri koleksiyon olarak içe aktarılabilir.
+
+Kendi katalog ayarlarını kullanmak için doğrudan JSON adresini `CONFIG_URL` secret'ına ekle. `curated.on` açıkken `CURATED_URL` secret'ına kendi öneri JSON'unun adresini ekleyebilir veya ayar JSON'unda `curated.tmdb_list_id` kullanabilirsin. Yerel derlemede `CONFIG_FILE` bir ayar dosyasının yolunu alır.
+
 ## 🔗 Bağlantılar
 
 - GitHub: `https://github.com/eanonymworks/nuvio-movie-catalog`
