@@ -1,303 +1,101 @@
-# 🇬🇧 Nuvio Home Catalog Addon & Collections
+# Nuvio Movie Catalog
 
-## 🎬 Nuvio Home Catalog Addon
+**[Türkçe](#türkçe) · [English](#english)**
 
-A Nuvio home catalog addon for discovering movies and TV series through different categories, genres, themes, interests and collections.
+## Türkçe
 
-This addon is **not a streaming or video playback addon**. It only provides catalog and collection listings.
+Nuvio’da ne izleyeceğine karar vermek için film ve dizileri türe, temaya, platforma, ülkeye veya döneme göre keşfet. **Nuvio Movie Catalog**, TMDB verileriyle Nuvio ana ekranına keşif satırları ekler. Koleksiyonlar, aynı başlıklara ve daha fazlasına klasörler üzerinden göz atmanı sağlar. İkisini birlikte kullanabilirsin.
 
-## 📚 Catalogs
+| Nuvio’da nerede? | Nasıl eklenir? |
+| --- | --- |
+| **Ana ekrandaki katalog satırları** | Manifest adresini Nuvio’ya yapıştır. |
+| **Hesabındaki koleksiyonlar** | JSON dosyasını indir ve Nuvio web sitesinde içe aktar. |
 
-### ⭐ Featured
+### Kataloğu Nuvio’ya ekle
 
-- Recommended Titles
-- Currently Popular
-- Highest IMDb Rated
-- Most Voted
-- New Releases
-- ...+ and more
+Türkçe manifest adresini kopyala.
 
-### 🎭 Genres
+```text
+https://eanonymworks.github.io/nuvio-movie-catalog/tr/manifest.json
+```
 
-- Action
-- Adventure
-- Comedy
-- Crime
-- ...+ and more
+1. Nuvio’da **Ayarlar → Eklentiler** bölümünü aç.
+2. URL ile eklenti ekleme seçeneğini seç ve manifest adresini yapıştır.
+3. Kurulumu onayla. Katalog satırları ana ekranda görünür.
 
-### 🎯 Themes & Interests
+### Koleksiyonları içe aktar
 
-- Based on True Stories
-- Zombies
-- Space
-- Aliens
-- Time Travel
-- Time Loops
-- Parallel Universes
-- Artificial Intelligence
-- ...+ and more
+**[Türkçe koleksiyonları indir](https://eanonymworks.github.io/nuvio-movie-catalog/?download=tr)** · `collections.json`
 
-The catalog is not limited to these categories. More themes and interests are available.
+1. Yukarıdaki bağlantıya tıklayarak JSON dosyasını indir. Tarayıcı indirmeyi başlatmazsa açılan sayfadaki indirme bağlantısını kullan.
+2. Nuvio hesabına giriş yap. [Nuvio web sitesi](https://nuvio.tv/)
+3. **Hesap → Koleksiyonlar → İçe Aktar** (**Account → Collections → Import**) bölümünü aç.
+4. İndirdiğin `collections.json` dosyasını seç ve içe aktarmayı onayla. Koleksiyonlar hesabına eklenir ve Nuvio ile senkronize edilir.
 
-### ⭐ Featured Picks
+### Neler keşfedebilirsin?
 
-For users asking “What should I watch?”, curated movie and series recommendations can be discovered directly through the addon.
+- **Yeni ve Popüler** bölümünde öne çıkan önerilere, yeni çıkan yapımlara, popüler listelere ve IMDb puanı yüksek yapımlara göz at.
+- **Türler ve Temalar** ile bilim kurgu, gizem veya belgesel seç ya da zaman yolculuğu, yapay zekâ ve kitap uyarlamaları gibi konulara dal.
+- **Platformlar, Dünya Sinemaları ve On Yıllar** ile Netflix, MUBI veya Prime Video kataloglarını, farklı ülkelerin sinemalarını ve 1930’lardan 2020’lere uzanan dönemleri keşfet.
+- **Yerli** koleksiyonunda Türk filmlerine ve dizilerine ulaş. **Ödüllü Filmler** ve **Seri Filmler** koleksiyonlarında ödül seçkilerini ve film serilerini bul.
 
-### 📸 Catalog Screenshots
+Katalog eklentisi keşif ve listeleme içindir. Oynatma, Nuvio’da kullandığın kaynaklara bağlıdır.
 
-<p align="center">
-  <img src="screenshots/n1-en.jpg" width="32%">
-  <img src="screenshots/n2-en.jpg" width="32%">
-  <img src="screenshots/n3-en.jpg" width="32%">
-</p>
+### Kendi kataloğunu yayımla
 
-## 📦 Collections
+1. Depoyu fork’la ve **Settings → Pages → Build and deployment → Source** altında **GitHub Actions**’ı seç.
+2. **Settings → Secrets and variables → Actions** bölümünde `TMDB_KEY` adlı depo secret’ını oluştur. TMDB API anahtarını veya API Read Access Token’ını kullan.
+3. **Actions → Nuvio Catalog Pages → Run workflow** ile yayını başlat. İş akışı ayrıca `main` dalına yapılan push’larda ve günlük zamanlamayla çalışır.
+4. Yayın tamamlandığında GitHub Pages siteni aç. Manifest adreslerini sayfadaki kopyalama düğmelerinden alabilirsin.
 
-Collections provide a deeper browsing structure than individual catalogs.
-
-They include platforms, genres, themes, Turkish content, language-based sections and different movie/series categories.
-
-Collections are organized into folders and sub-sections such as:
-
-- **Platforms:** Netflix, Disney+, Prime Video, HBO Max, Apple TV+
-- **New & Popular:** Featured Picks, New Releases, Trending Now, Top Rated on IMDb
-- **Genres:** Action, Adventure, Animation, Comedy, Crime, Documentary, Drama, Family, Fantasy, History, Horror, Music, Mystery, Romance, Science Fiction, Thriller, War, Western
-- **Themes & Interests:** Space, Aliens, Time Travel, Parallel Universes, Artificial Intelligence, Robots, Zombies, Vampires, Werewolves, Ghosts, Demons, Heists, Mafia, Serial Killers, Spies, Vikings, Samurai, Pirates, WWII, Superheroes, Video Games, Book Adaptations and more
-- **Turkish Content:** Turkish Movies and Turkish TV Series
-- **Languages:** Turkish and English
-
-Collections include separate sections for movies and series where applicable, with categories such as New, Popular, Top Rated and genres.
-
-This collection does not replace the catalog addon. Catalogs and collections can be used together.
-
-Collections and catalogs are continuously updated.
-
-### 📸 Collection Screenshots
-
-<p align="center">
-  <img src="screenshots/cen1.jpg" width="49%">
-  <img src="screenshots/cen2.jpg" width="49%">
-</p>
-
-## 🌍 Languages
-
-The addon is available in:
-
-- English
-- Turkish
-
-English manifest:
-
-`https://eanonymworks.github.io/nuvio-movie-catalog/en/manifest.json`
-
-Turkish manifest:
-
-`https://eanonymworks.github.io/nuvio-movie-catalog/tr/manifest.json`
-
-## 📚 Catalog Installation
-
-1. Open Nuvio.
-2. Go to **Settings → Add-ons**.
-3. Add an addon using the manifest URL.
-4. Paste the manifest URL.
-5. Install the addon.
-6. Catalogs will become available on the Nuvio home screen.
-
-### 📱 Installation Screenshots
-
-#### 📚 Catalog Installation
-
-<p align="center">
-  <img src="screenshots/s1-en.jpg" width="49%">
-  <img src="screenshots/s2-en.jpg" width="49%">
-</p>
-
-## 📦 Collection Installation
-
-Collections can be imported through **nuvio.tv**.
-
-1. Open the collection (JSON) link on GitHub.
-2. Download the file to your computer (use "Download raw file" or the download icon at the top right). Make sure it is saved with a .json extension.
-3. Go to https://nuvio.tv/ and sign in with your Nuvio account.
-4. Open Account → Collections.
-5. Click Import.
-6. Select and upload the .json file you downloaded.
-7. Confirm the import.
-8. The collection will be added to your account and synced with Nuvio.
-
-### 🇬🇧 English Collection
-
-`https://raw.githubusercontent.com/eanonymworks/nuvio-movie-catalog/refs/heads/main/collections-en.json`
-
-### 🇹🇷 Turkish Collection
-
-`https://raw.githubusercontent.com/eanonymworks/nuvio-movie-catalog/refs/heads/main/collections.json`
-
-## 🔗 Links
-
-- GitHub: `https://github.com/eanonymworks/nuvio-movie-catalog`
-- English Manifest: `https://eanonymworks.github.io/nuvio-movie-catalog/en/manifest.json`
-- Turkish Manifest: `https://eanonymworks.github.io/nuvio-movie-catalog/tr/manifest.json`
-- English Collections: `https://raw.githubusercontent.com/eanonymworks/nuvio-movie-catalog/refs/heads/main/collections-en.json`
-- Turkish Collections: `https://raw.githubusercontent.com/eanonymworks/nuvio-movie-catalog/refs/heads/main/collections.json`
-
-> It is recommended to use this plugin together with Nuvio's original catalog plugin. Nuvio's main catalog metadata helps smoother content matching.
+`build.mjs`, varsayılan katalogları `collections.json` ve `collections-en.json` dosyalarından üretir. Özel katalog ayarları için `CONFIG_URL` secret’ına doğrudan bir JSON adresi ver. Öne çıkan öneriler için yapılandırmada `curated.on` açıkken `curated.tmdb_list_id` veya `CURATED_URL` secret’ı kullanılabilir. Yerel derleme için Node.js 22 ile `TMDB_KEY` ortam değişkenini ayarla ve `node build.mjs` komutunu çalıştır. İsteğe bağlı `CONFIG_FILE` yerel ayar dosyasının yolunu alır. Çıktılar `dist/` klasörüne yazılır.
 
 ---
 
-# 🇹🇷 Nuvio Anasayfa Kataloğu Eklentisi ve Koleksiyonlar
+## English
 
-## 🎬 Nuvio Anasayfa Kataloğu Eklentisi
+Find your next movie or series in Nuvio by browsing genres, themes, platforms, countries, and decades. **Nuvio Movie Catalog** uses TMDB data to add discovery rows to your home screen. Collections give you a folder-based way to explore those categories and more. You can use both together.
 
-Film ve dizileri farklı kategoriler, türler, temalar, ilgi alanları ve koleksiyonlar üzerinden keşfetmeyi sağlayan Nuvio anasayfa kataloğu eklentisidir.
+| Where in Nuvio? | How to add it |
+| --- | --- |
+| **Catalog rows on your home screen** | Paste the manifest URL into Nuvio. |
+| **Collections in your account** | Download the JSON file and import it on the Nuvio website. |
 
-Bu eklenti **yayın veya video oynatma eklentisi değildir**. Yalnızca katalog ve koleksiyon listeleri sağlar.
+### Add the catalog to Nuvio
 
-## 📚 Kataloglar
+Copy the English manifest URL.
 
-### ⭐ Öne Çıkanlar
+```text
+https://eanonymworks.github.io/nuvio-movie-catalog/en/manifest.json
+```
 
-- Önerilen Yapımlar
-- Şu An Popüler
-- IMDb En Yüksek Puanlı
-- En Çok Oy Alan
-- Yeni Çıkanlar
-- ...+ ve daha fazlası
+1. In Nuvio, open **Settings → Add-ons**.
+2. Choose the option to add an add-on by URL and paste the manifest address.
+3. Confirm the installation. The catalog rows appear on your home screen.
 
-### 🎭 Türler
+### Import the collections
 
-- Aksiyon
-- Macera
-- Komedi
-- Suç
-- ...+ ve daha fazlası
+**[Download English collections](https://eanonymworks.github.io/nuvio-movie-catalog/?download=en)** · `collections-en.json`
 
-### 🎯 Temalar & İlgi Alanları
+1. Click the link above to download the JSON file. If the download doesn’t start, use the download link on the page that opens.
+2. Sign in to your Nuvio account. [Nuvio website](https://nuvio.tv/)
+3. Open **Account → Collections → Import**.
+4. Select `collections-en.json` and confirm the import. The collections are added to your account and synced with Nuvio.
 
-- Gerçek Hikâyelerden Esinlenenler
-- Zombi
-- Uzay
-- Uzaylılar
-- Zaman Yolculuğu
-- Zaman Döngüsü
-- Paralel Evrenler
-- Yapay Zekâ
-- ...+ ve daha fazlası
+### What can you discover?
 
-Katalog yalnızca bu kategorilerle sınırlı değildir. Daha fazla tema ve ilgi alanı bulunmaktadır.
+- **New & Popular** brings together Featured Picks, New Releases, Trending Now, and Top Rated on IMDb.
+- **Genres and Themes** let you browse science fiction, mystery, or documentaries, or explore topics such as time travel, AI, and book adaptations.
+- **Platforms, World Cinema, and Decades** cover services such as Netflix, MUBI, and Prime Video, cinema from around the world, and releases from the 1930s to the 2020s.
+- **Award Winners** includes selections from the Oscars, Golden Globes, and Cannes. **Movie Series** groups films from the same franchise.
 
-### ⭐ Öne Çıkan Öneriler
+The catalog add-on is for discovery and browsing. Playback depends on the sources you use in Nuvio.
 
-“Ne izlesem?” sorusuna cevap arayan kullanıcılar için özenle seçilmiş film ve dizi önerileri eklenti üzerinden keşfedilebilir.
+### Publish your own catalog
 
-### 📸 Katalog Ekran Görüntüleri
+1. Fork this repository and select **GitHub Actions** under **Settings → Pages → Build and deployment → Source**.
+2. Under **Settings → Secrets and variables → Actions**, create a repository secret named `TMDB_KEY`. Use your TMDB API key or API Read Access Token.
+3. Start the deployment from **Actions → Nuvio Catalog Pages → Run workflow**. The workflow also runs on pushes to `main` and on a daily schedule.
+4. Open your GitHub Pages site once deployment finishes. Use the copy buttons on the page to get your manifest URLs.
 
-<p align="center">
-  <img src="screenshots/n1-tr.jpg" width="32%">
-  <img src="screenshots/n2-tr.jpg" width="32%">
-  <img src="screenshots/n3-tr.jpg" width="32%">
-</p>
-
-## 📦 Koleksiyonlar
-
-Koleksiyonlar, tekil kataloglardan daha detaylı bir gezinme yapısı sunar.
-
-Platformlar, türler, temalar, Türkçe içerikler, dil seçenekleri ve farklı film/dizi kategorileri klasörler ve alt bölümler halinde düzenlenmiştir.
-
-Koleksiyonlarda örnek olarak:
-
-- **Platformlar:** Netflix, Disney+, Prime Video, HBO Max, Apple TV+
-- **Yeni & Popüler:** Öne Çıkan Öneriler, Yeniler, Şu An Popüler, IMDb Puanı Yüksek
-- **Türler:** Aksiyon, Macera, Animasyon, Komedi, Suç, Belgesel, Dram, Aile, Fantastik, Tarih, Korku, Müzik, Gizem, Romantik, Bilim Kurgu, Gerilim, Savaş, Vahşi Batı
-- **Temalar & İlgi Alanları:** Uzay, Uzaylılar, Zaman Yolculuğu, Paralel Evrenler, Yapay Zekâ, Robotlar, Zombi, Vampirler, Kurt Adamlar, Hayaletler, Şeytanlar, Soygunlar, Mafya, Seri Katiller, Casuslar, Vikingler, Samuraylar, Korsanlar, II. Dünya Savaşı, Süper Kahramanlar, Video Oyunları, Kitap Uyarlamaları ve daha fazlası
-- **Türkçe İçerikler:** Türk Filmleri ve Türk Dizileri
-- **Diller:** Türkçe ve İngilizce
-
-Koleksiyonlarda uygun bölümlerde film ve diziler ayrı olarak listelenir; Yeni, Popüler, En Yüksek Puanlı ve türlere göre alt kategoriler bulunur.
-
-Bu koleksiyon katalog eklentisinin yerine geçmez. Kataloglar ve koleksiyonlar birlikte kullanılabilir.
-
-Kataloglar ve koleksiyonlar sürekli olarak güncellenmektedir.
-
-### 📸 Koleksiyon Ekran Görüntüleri
-
-<p align="center">
-  <img src="screenshots/ctr1.jpg" width="49%">
-  <img src="screenshots/ctr2.jpg" width="49%">
-</p>
-
-## 🌍 Dil Seçenekleri
-
-Eklenti:
-
-- İngilizce
-- Türkçe
-
-dil seçenekleriyle kullanılabilir.
-
-İngilizce manifest:
-
-`https://eanonymworks.github.io/nuvio-movie-catalog/en/manifest.json`
-
-Türkçe manifest:
-
-`https://eanonymworks.github.io/nuvio-movie-catalog/tr/manifest.json`
-
-## 📚 Katalog Kurulumu
-
-1. Nuvio'yu açın.
-2. **Ayarlar → Eklentiler** bölümüne girin.
-3. Manifest URL kullanarak eklenti ekleyin.
-4. Manifest URL'sini yapıştırın.
-5. Eklentiyi yükleyin.
-6. Kataloglar Nuvio anasayfasında kullanılabilir hale gelecektir.
-
-### 📱 Kurulum Ekran Görüntüleri
-
-#### 📚 Katalog İçin Kurulum
-
-<p align="center">
-  <img src="screenshots/s1-tr.jpg" width="49%">
-  <img src="screenshots/s2-tr.jpg" width="49%">
-</p>
-
-## 📦 Koleksiyon Kurulumu
-
-Koleksiyonlar **nuvio.tv** üzerinden içe aktarılabilir.
-
-1. GitHub'daki koleksiyon (JSON) bağlantısını açın.
-2. Dosyayı bilgisayarınıza indirin (Download raw file veya sağ üstteki indirme simgesi). Dosya .json uzantılı olmalıdır.
-3. https://nuvio.tv/ adresini açın ve Nuvio hesabınızla giriş yapın.
-4. Account → Collections bölümüne girin.
-5. Import seçeneğini açın.
-6. İndirdiğiniz .json dosyasını seçin ve yükleyin.
-7. İçe aktarmayı onaylayın.
-8. Koleksiyon hesabınıza eklenir ve Nuvio ile senkronize edilir.
-
-### 🇹🇷 Türkçe Koleksiyon
-
-`https://raw.githubusercontent.com/eanonymworks/nuvio-movie-catalog/refs/heads/main/collections.json`
-
-### 🇬🇧 İngilizce Koleksiyon
-
-`https://raw.githubusercontent.com/eanonymworks/nuvio-movie-catalog/refs/heads/main/collections-en.json`
-
-## GitHub Pages yayını
-
-1. GitHub'da **Settings → Pages → Source → GitHub Actions** seçeneğini seç.
-2. **Settings → Secrets and variables → Actions** altında `TMDB_KEY` repository secret'ını oluştur. Değer olarak TMDB API anahtarını veya API Read Access Token'ını kullan.
-3. Workflow dosyasını `main` dalına gönder. İlk yayını **Actions → Nuvio Catalog Pages** ekranından takip et. Yayını elle başlatmak için **Run workflow** seçeneğini kullan.
-
-Derleme, katalog ayarlarını depodaki `collections.json` ve `collections-en.json` dosyalarından türetir. Her keşif klasöründe film ve dizi için popülerlik kaynağını, o kaynak yoksa ilk keşif kaynağını kullanır. Öne çıkan önerileri koleksiyonların işaret ettiği TMDB listesinden alır. Ödüllü filmler ve film serileri koleksiyon olarak içe aktarılabilir.
-
-Kendi katalog ayarlarını kullanmak için doğrudan JSON adresini `CONFIG_URL` secret'ına ekle. `curated.on` açıkken `CURATED_URL` secret'ına kendi öneri JSON'unun adresini ekleyebilir veya ayar JSON'unda `curated.tmdb_list_id` kullanabilirsin. Yerel derlemede `CONFIG_FILE` bir ayar dosyasının yolunu alır.
-
-## 🔗 Bağlantılar
-
-- GitHub: `https://github.com/eanonymworks/nuvio-movie-catalog`
-- İngilizce Manifest: `https://eanonymworks.github.io/nuvio-movie-catalog/en/manifest.json`
-- Türkçe Manifest: `https://eanonymworks.github.io/nuvio-movie-catalog/tr/manifest.json`
-- İngilizce Koleksiyonlar: `https://raw.githubusercontent.com/eanonymworks/nuvio-movie-catalog/refs/heads/main/collections-en.json`
-- Türkçe Koleksiyonlar: `https://raw.githubusercontent.com/eanonymworks/nuvio-movie-catalog/refs/heads/main/collections.json`
-
-> Bu eklentinin Nuvio'nun orijinal katalog eklentisiyle birlikte kullanılması önerilir. Nuvio'nun ana katalog metadata'sı içerik eşleşmelerinin daha sorunsuz çalışmasına yardımcı olur.
+`build.mjs` generates the default catalogs from `collections.json` and `collections-en.json`. To use custom catalog settings, set the `CONFIG_URL` secret to a direct JSON URL. With `curated.on` enabled, you can use `curated.tmdb_list_id` or the `CURATED_URL` secret for Featured Picks. To build locally, use Node.js 22, set the `TMDB_KEY` environment variable, and run `node build.mjs`. The optional `CONFIG_FILE` variable accepts the path to a local settings file. The build writes its output to `dist/`.

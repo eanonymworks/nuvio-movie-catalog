@@ -530,6 +530,10 @@ async function main() {
     });
   }
 
+  for (const file of ['collections.json', 'collections-en.json']) {
+    await put(file, await readFile(new URL(file, import.meta.url), 'utf8'));
+  }
+
   await put('status.json', { built_at: new Date().toISOString(), config_ver: ver, categories: cats.length, curated: curatedItems.length, langs: codes, pages, files: fileCount });
   await put('.nojekyll', '');
   await put('index.html', landing(cfg.name || 'Nuvio Catalog', codes, defaultCode));
@@ -543,9 +547,12 @@ function landing(name, codes, def) {
 <style>body{font:16px system-ui;max-width:720px;margin:40px auto;padding:0 16px}code{background:#eee;padding:2px 6px;border-radius:4px;word-break:break-all}li{margin:12px 0}</style>
 <h1>${name}</h1><p>Nuvio → Eklentiler → URL ekle alanına aşağıdaki adreslerden birini yapıştır.</p><ul>${rows}</ul>
 <p>Varsayılan dil (${names[def] || def}): <code data-p="manifest.json"></code> <button data-p="manifest.json">Kopyala</button></p>
+<p><a id="download-tr" href="collections.json" download>Türkçe koleksiyonları indir</a> · <a id="download-en" href="collections-en.json" download>Download English collections</a></p>
 <p id="s"></p>
 <script>
 const u=p=>new URL(p,location.href).href;
+const downloadLang = new URLSearchParams(location.search).get('download');
+document.getElementById('download-' + downloadLang)?.click();
 document.querySelectorAll('code[data-p]').forEach(e=>e.textContent=u(e.dataset.p));
 document.querySelectorAll('button').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(u(b.dataset.p));b.textContent='Kopyalandı'});
 fetch('status.json').then(r=>r.json()).then(s=>document.getElementById('s').textContent='Son üretim: '+new Date(s.built_at).toLocaleString('tr-TR')+' · '+s.categories+' kategori');
